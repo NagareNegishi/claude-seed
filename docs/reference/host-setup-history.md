@@ -67,6 +67,7 @@ Move:
    `exit` every terminal, **File > Close Remote Connection**, close the window.
    Don't open the `<win>` copy again.
 2. In Ubuntu (`wsl` from PowerShell):
+   - `ls -A <win>` lists the repo, including `.devcontainer` and `.git`.
    - `ls -A ~/REPOS/<repo>` gives `No such file or directory`.
    - `cp -a <win> ~/REPOS/<repo>`
    - `find <win> | wc -l` equals `find ~/REPOS/<repo> | wc -l`.
@@ -81,8 +82,9 @@ Move:
 
 ## Move a repo after the Docker Engine switch
 
-No old container to stop. Copy as in step 2 above, rebuild, check `df -T`,
-`git status` and `claude`. Then make the `.devcontainer/` changes with that
+No old container to stop. Copy as in step 2 above, but take the baseline
+`git status` in Ubuntu after the copy. Rebuild, check `df -T`, `git status` and
+`claude`. Then make the `.devcontainer/` changes with that
 container's Claude, rebuild again, run the install commands, checks and dev
 server.
 
