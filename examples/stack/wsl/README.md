@@ -16,6 +16,6 @@ that existed to work around the Windows `C:\` bind mount (9p) changed:
 | Commented-out optional `frontend-node-modules` mount removed | `dotnet-postgres/` |
 
 Everything else is copied unchanged apart from the reference-only note at the top
-of each file. The three `.env.example` files have no note yet.
+of each file.
 
 Why the move and what changed on the host: `docs/reference/host-setup-history.md`.
