@@ -1,4 +1,6 @@
 #!/bin/bash
+# REFERENCE ONLY - generated from examples/stack/docker-desktop/cpp/ for a repo on the
+# WSL filesystem with Docker Engine in WSL. Never tested on the WSL side.
 
 # Standard defensive bash scripting
 set -uo pipefail  # Exit on error, undefined vars, and pipeline failures
@@ -65,28 +67,24 @@ done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
 
 
 # Resolve and add other allowed domains
-# api.anthropic.com — essential for Claude Code to function
-# registry.npmjs.org — essential for npm installs
-# api.osv.dev — vulnerability database, used by the owasp-* skills
-# api.openai.com, auth.openai.com — essential for Codex CLI auth and API calls
-# chatgpt.com — Codex CLI ChatGPT-account login (workspace routing)
-#
-# <placeholder> Add stack domains below, one per line ending in \
-# (e.g. NuGet, VS Code marketplace — see examples/<stack>/ for a ready-made block)
+# registry.npmjs.org - essential for npm installs
+# api.anthropic.com - essential for Claude Code to function
+# api.osv.dev - vulnerability scanning for Node deps
+# Other 3 are for VS Code extension marketplace access
 for domain in \
-    "api.anthropic.com" \
     "registry.npmjs.org" \
+    "api.anthropic.com" \
     "api.osv.dev" \
-    "api.openai.com" \
-    "auth.openai.com" \
-    "chatgpt.com"; do
+    "marketplace.visualstudio.com" \
+    "vscode.blob.core.windows.net" \
+    "update.code.visualstudio.com"; do
     echo "Resolving $domain..."
     ips=$(dig +noall +answer A "$domain" | awk '$4 == "A" {print $5}')
     if [ -z "$ips" ]; then
         echo "ERROR: Failed to resolve $domain"
         exit 1
     fi
-
+    
     while read -r ip; do
         if [[ ! "$ip" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then
             echo "ERROR: Invalid IP from DNS for $domain: $ip"
