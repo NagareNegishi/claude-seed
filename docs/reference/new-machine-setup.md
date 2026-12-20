@@ -51,10 +51,19 @@ rm -rf ~/.claude ~/.local/bin/claude ~/.cache/claude ~/.local/state/claude ~/.lo
 
 ### Write credentials into the Docker volume
 
-From PowerShell in the project root (with `creds.json` containing your saved credentials):
+From the project root, with `creds.json` containing your saved credentials.
+
+Docker Desktop (repo on `C:\`, PowerShell):
 
 ```powershell
 docker run --rm -v claude-credentials:/home/vscode/.claude -v ${PWD}:/tmp/source alpine sh -c "cp /tmp/source/creds.json /home/vscode/.claude/.credentials.json"
+docker run --rm -v claude-credentials:/home/vscode/.claude alpine chown -R 1000:1000 /home/vscode/.claude
+```
+
+WSL (repo in `~/REPOS/<repo>`, Ubuntu terminal):
+
+```bash
+docker run --rm -v claude-credentials:/home/vscode/.claude -v "$PWD":/tmp/source alpine sh -c "cp /tmp/source/creds.json /home/vscode/.claude/.credentials.json"
 docker run --rm -v claude-credentials:/home/vscode/.claude alpine chown -R 1000:1000 /home/vscode/.claude
 ```
 

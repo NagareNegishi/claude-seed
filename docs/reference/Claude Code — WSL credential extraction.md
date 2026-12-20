@@ -54,15 +54,21 @@ Should return nothing.
 
 ## Write fresh credentials into the volume
 
-- Create creds.json in your project folder with the new JSON, then:
+- Create creds.json in your project folder with the new JSON, then copy it in from the project root.
 
-(Project root with comand prompt)
+Docker Desktop (repo on `C:\`, Windows command prompt):
 
 ```bash
 docker run --rm -v claude-credentials:/home/vscode/.claude -v %CD%:/tmp/source alpine sh -c "cp /tmp/source/creds.json /home/vscode/.claude/.credentials.json"
 ```
 
-- Fix permissions (without this the file is owned by root and the vscode user can't read it):
+WSL (repo in `~/REPOS/<repo>`, Ubuntu terminal):
+
+```bash
+docker run --rm -v claude-credentials:/home/vscode/.claude -v "$PWD":/tmp/source alpine sh -c "cp /tmp/source/creds.json /home/vscode/.claude/.credentials.json"
+```
+
+- Fix permissions, same command on both sides (without this the file is owned by root and the vscode user can't read it):
 
 ```bash
 docker run --rm -v claude-credentials:/home/vscode/.claude alpine chown -R 1000:1000 /home/vscode/.claude

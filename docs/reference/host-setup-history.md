@@ -98,7 +98,9 @@ server.
 3. Install Docker Engine from Docker's apt repository, then the Linux
    post-install steps (source 8).
 4. Rebuild each devcontainer and sign in to Claude again: Desktop's volumes,
-   including `claude-credentials`, don't carry over.
+   including `claude-credentials`, don't carry over. Write the saved
+   credentials back with the WSL commands in `Claude Code — WSL credential
+   extraction.md`.
 5. Install Container Tools in a WSL window; check it lists containers from
    more than one repo.
 6. In each repo: `df -T` not `9p`, `git status` clean, checks pass.
